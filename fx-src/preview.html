@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  이펙트 모아 보기(개발 서버 전용). 주소: /SrwWeb/fx-src/preview.html
+  모든 이펙트를 게임과 같은 합성(빛은 더하기, 연기·미사일은 보통)으로 반복 재생한다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이펙트 모아 보기</title>
+<style>
+  body { margin: 0; padding: 16px; background: #05070c; color: #e8ecf5; font: 13px sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto 12px; }
+  h1 { font-size: 16px; margin: 0; }
+  label { color: #8d97b3; display: flex; gap: 8px; align-items: center; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; max-width: 1100px; margin: 0 auto; }
+  figure { margin: 0; background: #141a28; border: 1px solid #2c3450; border-radius: 8px; overflow: hidden; }
+  canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+  figcaption { padding: 6px 8px; color: #8d97b3; font-size: 11px; line-height: 1.5; }
+  figcaption b { color: #e8ecf5; font-size: 12px; }
+  code { color: #7fe0ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>이펙트 모아 보기</h1>
+  <label>속도 <input id="speed" type="range" min="0.1" max="1" step="0.05" value="1"> <span id="sv">1×</span></label>
+</header>
+<div id="gallery"></div>
+<script type="module" src="/src/tool/fxGallery.ts"></script>
+</body>
+</html>

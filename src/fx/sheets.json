@@ -1,0 +1,170 @@
+{
+    "barrier":  {
+                    "file":  "fx/barrier.webp",
+                    "frames":  16,
+                    "cols":  4,
+                    "cw":  256,
+                    "ch":  256,
+                    "alpha":  false
+                },
+    "beam_body":  {
+                      "file":  "fx/beam_body.webp",
+                      "frames":  8,
+                      "cols":  2,
+                      "cw":  128,
+                      "ch":  96,
+                      "alpha":  false
+                  },
+    "beam_end":  {
+                     "file":  "fx/beam_end.webp",
+                     "frames":  8,
+                     "cols":  4,
+                     "cw":  192,
+                     "ch":  192,
+                     "alpha":  false
+                 },
+    "beam_start":  {
+                       "file":  "fx/beam_start.webp",
+                       "frames":  8,
+                       "cols":  4,
+                       "cw":  192,
+                       "ch":  192,
+                       "alpha":  false
+                   },
+    "bolt":  {
+                 "file":  "fx/bolt.webp",
+                 "frames":  4,
+                 "cols":  4,
+                 "cw":  160,
+                 "ch":  48,
+                 "alpha":  false
+             },
+    "charge":  {
+                   "file":  "fx/charge.webp",
+                   "frames":  18,
+                   "cols":  6,
+                   "cw":  192,
+                   "ch":  192,
+                   "alpha":  false
+               },
+    "explosion_l":  {
+                        "file":  "fx/explosion_l.webp",
+                        "frames":  22,
+                        "cols":  5,
+                        "cw":  320,
+                        "ch":  320,
+                        "alpha":  false
+                    },
+    "explosion_m":  {
+                        "file":  "fx/explosion_m.webp",
+                        "frames":  18,
+                        "cols":  5,
+                        "cw":  256,
+                        "ch":  256,
+                        "alpha":  false
+                    },
+    "explosion_s":  {
+                        "file":  "fx/explosion_s.webp",
+                        "frames":  14,
+                        "cols":  4,
+                        "cw":  192,
+                        "ch":  192,
+                        "alpha":  false
+                    },
+    "focus_lines":  {
+                        "file":  "fx/focus_lines.webp",
+                        "frames":  6,
+                        "cols":  3,
+                        "cw":  320,
+                        "ch":  240,
+                        "alpha":  false
+                    },
+    "guard":  {
+                  "file":  "fx/guard.webp",
+                  "frames":  8,
+                  "cols":  4,
+                  "cw":  160,
+                  "ch":  160,
+                  "alpha":  false
+              },
+    "hit_energy":  {
+                       "file":  "fx/hit_energy.webp",
+                       "frames":  13,
+                       "cols":  4,
+                       "cw":  256,
+                       "ch":  256,
+                       "alpha":  false
+                   },
+    "hit_spark":  {
+                      "file":  "fx/hit_spark.webp",
+                      "frames":  9,
+                      "cols":  3,
+                      "cw":  128,
+                      "ch":  128,
+                      "alpha":  false
+                  },
+    "missile":  {
+                    "file":  "fx/missile.webp",
+                    "frames":  4,
+                    "cols":  4,
+                    "cw":  128,
+                    "ch":  48,
+                    "alpha":  true
+                },
+    "muzzle":  {
+                   "file":  "fx/muzzle.webp",
+                   "frames":  5,
+                   "cols":  5,
+                   "cw":  128,
+                   "ch":  128,
+                   "alpha":  false
+               },
+    "punch":  {
+                  "file":  "fx/punch.webp",
+                  "frames":  10,
+                  "cols":  5,
+                  "cw":  192,
+                  "ch":  192,
+                  "alpha":  false
+              },
+    "slash":  {
+                  "file":  "fx/slash.webp",
+                  "frames":  9,
+                  "cols":  3,
+                  "cw":  256,
+                  "ch":  256,
+                  "alpha":  false
+              },
+    "slash_finish":  {
+                         "file":  "fx/slash_finish.webp",
+                         "frames":  12,
+                         "cols":  4,
+                         "cw":  512,
+                         "ch":  192,
+                         "alpha":  false
+                     },
+    "smoke":  {
+                  "file":  "fx/smoke.webp",
+                  "frames":  20,
+                  "cols":  5,
+                  "cw":  192,
+                  "ch":  192,
+                  "alpha":  true
+              },
+    "speed_lines":  {
+                        "file":  "fx/speed_lines.webp",
+                        "frames":  6,
+                        "cols":  3,
+                        "cw":  320,
+                        "ch":  240,
+                        "alpha":  false
+                    },
+    "tracer":  {
+                   "file":  "fx/tracer.webp",
+                   "frames":  4,
+                   "cols":  4,
+                   "cw":  128,
+                   "ch":  32,
+                   "alpha":  false
+               }
+}

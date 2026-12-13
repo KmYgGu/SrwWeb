@@ -30,16 +30,13 @@ export function sheet<T>(
   });
 }
 
-/**
- * 연출 켜기/끄기. 전투 연출(컷인 등)은 아직 없어서 어느 쪽을 골라도 꺼진 상태로 진행된다
- * (실제로 쓸지는 settings.ts 의 effectsEnabled 가 정한다).
- */
+/** 연출 켜기/끄기. 켜면 공격마다 전투 화면 연출이 나온다(settings.ts 의 effectsEnabled). */
 export function addEffectsToggle(box: HTMLElement) {
   const wrap = document.createElement('div');
   wrap.className = 'fx';
   wrap.innerHTML = `<span>연출</span>
     <div class="toggle"><button data-fx="on">켜기</button><button data-fx="off">끄기</button></div>
-    <p class="note">전투 연출(컷인 등)은 아직 준비 중이라 어느 쪽을 골라도 꺼진 상태로 진행됩니다.</p>`;
+    <p class="note">켜면 공격마다 전투 화면이 나옵니다. 화면을 누르면 건너뜁니다.</p>`;
   const paint = () =>
     wrap.querySelectorAll<HTMLElement>('[data-fx]').forEach((b) => b.classList.toggle('sel', (b.dataset.fx === 'on') === settings.effects));
   wrap.querySelectorAll<HTMLElement>('[data-fx]').forEach((b) =>

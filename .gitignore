@@ -1,2 +1,4 @@
 node_modules
 dist
+# After Effects 렌더 중간 결과(시트로 묶은 뒤 필요 없음)
+fx-src/*/frames/

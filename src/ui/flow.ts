@@ -10,6 +10,8 @@ import { askDefense } from './battleSheet';
 
 /** 능력이 발동했을 때 맵에 뜨는 글자 색 */
 const ABILITY_COLOR = '#7fe0ff';
+import { playExchangeFx } from './battleFx';
+import { effectsEnabled } from './settings';
 import { SPIRIT_FX_MS } from './spiritFx';
 import { AI_PROFILE, AIM_HOLD_MS, AIM_RESULT_MS, aimTravel, FOE, ME, moveDuration, session, sleep } from './session';
 
@@ -62,6 +64,8 @@ async function exec(act: Action, defense?: DefenseChoice) {
       ? pathTo(reachable(game.grid, unit.def.moveClass, unit.pos, 99, foeUnit(game).pos), act.to)
       : [];
   const side = unit.side;
+  // 연출은 공방 전의 HP·EN 에서 시작해야 하므로 규칙이 바꾸기 전에 받아 둔다.
+  const before = game.units.map((u) => ({ hp: u.hp, en: u.en }));
   const r = perform(game, act, defense);
   if (!r.ok) {
     console.warn(r.error);
@@ -78,7 +82,10 @@ async function exec(act: Action, defense?: DefenseChoice) {
     await sleep(SPIRIT_FX_MS);
     session.spiritFx = null;
   }
-  if (r.events.length) await showResults(r.events, r.attacker);
+  if (r.events.length) {
+    if (effectsEnabled()) await playExchangeFx(game, r.attacker, r.events, before);
+    else await showResults(r.events, r.attacker);
+  }
 }
 
 async function runAi() {

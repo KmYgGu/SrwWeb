@@ -1,0 +1,489 @@
+{
+  "blazer": {
+    "weapons": {
+      "버스트 발칸": [
+        {
+          "part": "line",
+          "text": "버스트 발칸, 발사!",
+          "ms": 800
+        },
+        {
+          "part": "move",
+          "dx": -10,
+          "dy": 0,
+          "ms": 120,
+          "ease": "out",
+          "trail": false
+        },
+        {
+          "part": "projectile",
+          "count": 8,
+          "gap": 55,
+          "size": 3,
+          "color": "#ffe27a",
+          "ms": 650,
+          "camera": "cut",
+          "impact": true
+        }
+      ],
+      "하이퍼 소드": [
+        {
+          "part": "line",
+          "text": "하이퍼 소드! 베어 주마!",
+          "ms": 800
+        },
+        {
+          "part": "glow",
+          "times": 1,
+          "ms": 250
+        },
+        {
+          "part": "exit",
+          "way": "forward",
+          "ms": 240,
+          "ease": "in",
+          "trail": true
+        },
+        {
+          "part": "camera",
+          "to": "def",
+          "style": "wipe",
+          "ms": 280
+        },
+        {
+          "part": "enter",
+          "dist": 1,
+          "height": 40,
+          "ms": 300,
+          "trail": true
+        },
+        {
+          "part": "slash",
+          "count": 2,
+          "color": "#9fd8ff",
+          "ms": 150,
+          "impact": true
+        },
+        {
+          "part": "move",
+          "dx": -70,
+          "dy": 0,
+          "ms": 240,
+          "ease": "out",
+          "trail": false
+        }
+      ],
+      "파괴 드라이브": [
+        {
+          "part": "cutin",
+          "text": "파괴 드라이브",
+          "color": "#d0312d",
+          "ms": 1100
+        },
+        {
+          "part": "line",
+          "text": "이걸로 끝이다! 파괴 드라이브!",
+          "ms": 900
+        },
+        {
+          "part": "glow",
+          "times": 3,
+          "ms": 500
+        },
+        {
+          "part": "exit",
+          "way": "forward",
+          "ms": 220,
+          "ease": "in",
+          "trail": true
+        },
+        {
+          "part": "camera",
+          "to": "def",
+          "style": "flash",
+          "ms": 300
+        },
+        {
+          "part": "scroll",
+          "speed": 900
+        },
+        {
+          "part": "enter",
+          "dist": 1,
+          "height": 70,
+          "ms": 380,
+          "trail": true
+        },
+        {
+          "part": "shake",
+          "strength": 7,
+          "ms": 500
+        },
+        {
+          "part": "screenFlash",
+          "color": "#ffffff",
+          "ms": 220,
+          "wait": false
+        },
+        {
+          "part": "slash",
+          "count": 3,
+          "color": "#ff7a5c",
+          "ms": 120,
+          "impact": true
+        },
+        {
+          "part": "scroll",
+          "speed": 0
+        },
+        {
+          "part": "exit",
+          "way": "forward",
+          "ms": 260,
+          "ease": "in",
+          "trail": true
+        }
+      ]
+    }
+  },
+  "longbow": {
+    "weapons": {
+      "빔 라이플": [
+        {
+          "part": "line",
+          "text": "빔 라이플, 조준… 발사!",
+          "ms": 800
+        },
+        {
+          "part": "projectile",
+          "kind": "bolt",
+          "count": 2,
+          "gap": 160,
+          "ms": 600
+        }
+      ],
+      "롱 레인지 캐논": [
+        {
+          "part": "cutin",
+          "text": "롱 레인지 캐논",
+          "color": "#2f7fd0",
+          "ms": 1000
+        },
+        {
+          "part": "line",
+          "text": "출력 최대… 롱 레인지 캐논!",
+          "ms": 800
+        },
+        {
+          "part": "effect",
+          "sprite": "charge",
+          "at": "front",
+          "scale": 1.1
+        },
+        {
+          "part": "shake",
+          "strength": 3,
+          "ms": 300
+        },
+        {
+          "part": "beam",
+          "scale": 1.4,
+          "ms": 1300
+        }
+      ],
+      "빔 나이프": [
+        {
+          "part": "line",
+          "text": "빔 나이프로 간다!",
+          "ms": 800
+        },
+        {
+          "part": "exit",
+          "way": "forward",
+          "ms": 240
+        },
+        {
+          "part": "camera",
+          "to": "def",
+          "style": "wipe",
+          "ms": 280
+        },
+        {
+          "part": "enter",
+          "dist": 1,
+          "height": 40,
+          "ms": 300
+        },
+        {
+          "part": "slash",
+          "count": 2,
+          "ms": 160
+        },
+        {
+          "part": "move",
+          "dx": -70,
+          "ms": 240
+        }
+      ]
+    }
+  },
+  "zephyr": {
+    "weapons": {
+      "미사일 포드": [
+        {
+          "part": "line",
+          "text": "미사일 포드, 전탄 발사!",
+          "ms": 800
+        },
+        {
+          "part": "projectile",
+          "kind": "missile",
+          "count": 6,
+          "gap": 70,
+          "ms": 800
+        }
+      ],
+      "플라즈마 건": [
+        {
+          "part": "line",
+          "text": "플라즈마 건!",
+          "ms": 800
+        },
+        {
+          "part": "projectile",
+          "kind": "bolt",
+          "count": 3,
+          "gap": 110,
+          "ms": 550
+        }
+      ],
+      "초음속 슬래시": [
+        {
+          "part": "cutin",
+          "text": "초음속 슬래시",
+          "color": "#e0a020",
+          "ms": 1000
+        },
+        {
+          "part": "line",
+          "text": "따라올 수 있을까? 초음속 슬래시!",
+          "ms": 800
+        },
+        {
+          "part": "scroll",
+          "speed": 900
+        },
+        {
+          "part": "exit",
+          "way": "forward",
+          "ms": 240
+        },
+        {
+          "part": "camera",
+          "to": "def",
+          "style": "wipe",
+          "ms": 280
+        },
+        {
+          "part": "enter",
+          "dist": 1,
+          "height": 40,
+          "ms": 300
+        },
+        {
+          "part": "slash",
+          "count": 3,
+          "ms": 120,
+          "impact": false
+        },
+        {
+          "part": "slash",
+          "style": "finish"
+        },
+        {
+          "part": "scroll",
+          "speed": 0
+        },
+        {
+          "part": "move",
+          "dx": -70,
+          "ms": 240
+        }
+      ]
+    }
+  },
+  "bulwark": {
+    "weapons": {
+      "유도 미사일": [
+        {
+          "part": "line",
+          "text": "유도 미사일, 발사!",
+          "ms": 800
+        },
+        {
+          "part": "projectile",
+          "kind": "missile",
+          "count": 4,
+          "gap": 120,
+          "ms": 900
+        }
+      ],
+      "광자포": [
+        {
+          "part": "line",
+          "text": "광자포, 충전… 발사!",
+          "ms": 800
+        },
+        {
+          "part": "effect",
+          "sprite": "charge",
+          "at": "front",
+          "scale": 0.8
+        },
+        {
+          "part": "beam",
+          "scale": 0.9,
+          "ms": 1000
+        }
+      ],
+      "건틀릿": [
+        {
+          "part": "line",
+          "text": "이 주먹을 받아라!",
+          "ms": 800
+        },
+        {
+          "part": "exit",
+          "way": "forward",
+          "ms": 240
+        },
+        {
+          "part": "camera",
+          "to": "def",
+          "style": "wipe",
+          "ms": 280
+        },
+        {
+          "part": "enter",
+          "dist": 1,
+          "height": 40,
+          "ms": 300
+        },
+        {
+          "part": "effect",
+          "sprite": "punch",
+          "at": "def",
+          "wait": false
+        },
+        {
+          "part": "impact",
+          "fx": "explosion_s"
+        },
+        {
+          "part": "move",
+          "dx": -70,
+          "ms": 240
+        }
+      ],
+      "대형 캐논": [
+        {
+          "part": "cutin",
+          "text": "대형 캐논",
+          "color": "#c04020",
+          "ms": 1000
+        },
+        {
+          "part": "line",
+          "text": "대형 캐논, 전 에너지 개방!",
+          "ms": 800
+        },
+        {
+          "part": "effect",
+          "sprite": "charge",
+          "at": "front",
+          "scale": 1.4
+        },
+        {
+          "part": "shake",
+          "strength": 4,
+          "ms": 400
+        },
+        {
+          "part": "beam",
+          "scale": 1.9,
+          "ms": 1500,
+          "impact": false
+        },
+        {
+          "part": "impact",
+          "fx": "explosion_l"
+        }
+      ]
+    }
+  },
+  "skylancer": {
+    "weapons": {
+      "기관포": [
+        {
+          "part": "line",
+          "text": "기관포, 쓸어 버려!",
+          "ms": 800
+        },
+        {
+          "part": "projectile",
+          "kind": "bullet",
+          "count": 10,
+          "gap": 45,
+          "ms": 550
+        }
+      ],
+      "폭격 미사일": [
+        {
+          "part": "line",
+          "text": "폭격 미사일 투하!",
+          "ms": 800
+        },
+        {
+          "part": "projectile",
+          "kind": "missile",
+          "count": 5,
+          "gap": 90,
+          "ms": 850
+        }
+      ],
+      "급강하 폭격": [
+        {
+          "part": "cutin",
+          "text": "급강하 폭격",
+          "color": "#3a9ad9",
+          "ms": 1000
+        },
+        {
+          "part": "line",
+          "text": "급강하 폭격, 간다!",
+          "ms": 800
+        },
+        {
+          "part": "scroll",
+          "speed": 1200
+        },
+        {
+          "part": "projectile",
+          "kind": "missile",
+          "count": 8,
+          "gap": 60,
+          "ms": 800,
+          "impact": false
+        },
+        {
+          "part": "scroll",
+          "speed": 0
+        },
+        {
+          "part": "impact",
+          "fx": "explosion_l"
+        }
+      ]
+    }
+  }
+}

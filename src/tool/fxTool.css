@@ -1,0 +1,35 @@
+@import './tool.css';
+/* 화면을 자주 보므로 미리보기를 왼쪽에 크게, 부품은 오른쪽 */
+main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr); gap: 14px; padding: 14px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+.view { position: sticky; top: 56px; display: grid; gap: 8px; }
+.check { gap: 4px; }
+#steps { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.step { background: #141a28; border: 1px solid var(--line); border-left: 5px solid var(--tint); border-radius: 8px; padding: 8px; background-image: linear-gradient(90deg, color-mix(in srgb, var(--tint) 14%, transparent), transparent 40%); }
+.step .head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.step .head b { font-size: 13px; color: var(--tint); }
+.step .head .grp { color: var(--dim); font-size: 11px; margin-right: auto; }
+.step .head button { padding: 2px 7px; font-size: 11px; }
+.fields { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.field { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--dim); }
+.field input[type='number'] { width: 76px; }
+.field.text { flex: 1 1 100%; }
+.field.text input { flex: 1; }
+.field input[type='color'] { padding: 0; width: 36px; height: 24px; }
+#stage { min-height: 120px; }
+/* 미리보기는 크게, 단 화면 높이를 넘지 않게(캔버스 4:3 + 아래 정보창) */
+#stage .fx-scene { animation: none; max-width: min(100%, calc((100vh - 260px) * 4 / 3)); margin: 0 auto; }
+/* 위아래 화살표가 들어갈 자리를 미리 둔다(재생 중인 부품이 바뀌어도 띠 높이가 그대로) */
+#flow { list-style: none; margin: 0; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 16px 4px; counter-reset: flow; }
+#flow li { position: relative; counter-increment: flow; cursor: pointer; padding: 2px 8px; border-radius: 10px; font-size: 11px; color: #0b0d13; font-weight: 700; background: var(--tint); }
+#flow li::before { content: counter(flow) '. '; }
+/* 지금 재생 중인 부품: 흐름 띠와 카드 모두 흰색 */
+#flow li.playing { background: #ffffff; color: #0b0d13; box-shadow: 0 0 0 2px var(--tint); }
+.step.playing { background: #f4f6fb; border-color: #ffffff; border-left-color: var(--tint); }
+.step.playing .head b, .step.playing .field, .step.playing .grp { color: #0b0d13; }
+#flow .arrow { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; line-height: 1; color: #ffffff; visibility: hidden; pointer-events: none; }
+#flow .arrow.up { top: -12px; }
+#flow .arrow.down { bottom: -12px; }
+#flow li.playing .arrow { visibility: visible; animation: flow-bob 0.6s ease-in-out infinite alternate; }
+#flow li.playing .arrow.down { animation-direction: alternate-reverse; }
+@keyframes flow-bob { from { margin-top: -2px; } to { margin-top: 2px; } }

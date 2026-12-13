@@ -5,9 +5,11 @@ import { ROSTER, RULES } from '../core/data';
 import { calcStrike, counterWeapons, exchangeLeaves, fighterOf, maxStrikeDamage, sampleExchange, worstLoss } from '../core/exchange';
 import { activeUnit, applySpirit, canMove, createGame, hasMoved, moveRange, perform, weaponStatus } from '../core/game';
 import { dist, keyPos, reachable, tileKey } from '../core/map';
+import { checkMap, MAPS } from '../core/maps';
 import { MORALE } from '../core/personalities';
 import { activeEffectLabels, lastingSpiritIds, SPIRITS, handlerOf } from '../core/spirits';
 import { aimTravel, moveDuration } from '../ui/session';
+import { SHEETS, SPRITE_IDS } from '../fx/sprites';
 
 const blazer = ROSTER.find((r) => r.unit.id === 'blazer')!;
 const longbow = ROSTER.find((r) => r.unit.id === 'longbow')!;
@@ -351,5 +353,30 @@ for (let steps = 1; steps <= 300; steps++) {
   assert.ok(activeEffectLabels(me).includes('신속'), '신속은 이동 보너스만 있어도 HUD 에 남는다');
 }
 
+
+// 8. 이펙트 표(sprites.ts)와 렌더된 시트 목록(sheets.json, fx-src/build.ps1 이 씀)이 서로 맞는다.
+{
+  const missing = SPRITE_IDS.filter((id) => !SHEETS[id]);
+  assert.deepEqual(missing, [], `시트가 없는 이펙트: ${missing.join(', ')} (fx-src/build.ps1 로 렌더)`);
+  const unused = Object.keys(SHEETS).filter((id) => !(SPRITE_IDS as string[]).includes(id));
+  assert.deepEqual(unused, [], `표에 없는 시트: ${unused.join(', ')} (sprites.ts 에 한 줄 추가)`);
+  for (const id of SPRITE_IDS) {
+    const sh = SHEETS[id]!;
+    assert.ok(sh.frames > 0 && sh.cols > 0 && sh.cw > 0 && sh.ch > 0, `${id} 시트 모양이 이상하다`);
+  }
+}
+
+// 9. 모든 맵(maps.json, 맵 편집기가 씀)이 맵 검사를 통과하고, 검사는 걸어서 못 가는 맵을 막는다.
+{
+  for (const m of MAPS) {
+    const { errors } = checkMap(m, MAPS);
+    assert.deepEqual(errors, [], `맵 ${m.id}: ${errors.join(', ')}`);
+  }
+  const walled = { ...MAPS[0], id: 'walled', top: [...MAPS[0].top.slice(0, -1), '~'.repeat(MAPS[0].top[0].length)] };
+  assert.ok(
+    checkMap(walled, [walled]).errors.some((e) => e.includes('걸어갈 수 없습니다')),
+    '가운데 줄이 전부 바다면 지상 유닛이 건널 수 없다',
+  );
+}
 
 console.log('check: 모두 통과');

@@ -26,8 +26,5 @@ export function saveSettings() {
   }
 }
 
-/** 전투 연출(컷인 등)은 아직 만들지 않았다. 만들고 나서 true 로 바꾸면 설정이 효력을 가진다. */
-const EFFECTS_IMPLEMENTED = false;
-
-/** 연출을 실제로 쓸지. 지금은 설정과 상관없이 항상 꺼져 있다. */
-export const effectsEnabled = () => EFFECTS_IMPLEMENTED && settings.effects;
+/** 공격마다 전투 화면 연출을 보여 줄지. 끄면 맵 위에 결과 글자만 뜬다. */
+export const effectsEnabled = () => settings.effects;

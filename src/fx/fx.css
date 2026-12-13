@@ -1,0 +1,32 @@
+/* 전투 연출 화면. 크기는 모두 화면 폭에 비례한다(캔버스는 논리 좌표 400×300 을 늘려 그린다). */
+.fx-host { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.82); display: flex; align-items: center; justify-content: center; }
+.fx-scene { width: 100%; max-width: 520px; background: #0b0d13; border: 1px solid #2c3450; border-radius: 10px; overflow: hidden; user-select: none; animation: fx-in 0.25s ease-out; color: #e8ecf5; font-family: inherit; }
+@keyframes fx-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.fx-scene canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.fx-views figure { margin: 0; }
+.fx-views.split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; background: #05070c; }
+.fx-views figcaption { padding: 2px 6px; font-size: 10px; color: #8d97b3; text-align: center; background: #141a28; }
+.fx-views.split .main figcaption { color: #e8ecf5; font-weight: 700; }
+.fx-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 8px 8px; background: #141a28; border-top: 1px solid #2c3450; }
+.fx-side { display: grid; gap: 3px; font-size: 11px; min-width: 0; }
+.fx-side b { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-side.L b { color: #ff9d94; }
+.fx-side.R b { color: #7fe0ff; text-align: right; }
+.fx-bar { position: relative; height: 11px; background: #05070c; border: 1px solid #2c3450; border-radius: 6px; overflow: hidden; }
+.fx-bar i { display: block; height: 100%; }
+.fx-bar.hp i { background: linear-gradient(#5bd68a, #2fa862); }
+.fx-bar.en i { background: linear-gradient(#4aa3ff, #2b6fd0); }
+.fx-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 9px; font-weight: 700; text-shadow: 0 0 3px #000; }
+/* 대사창: 얼굴 칸은 항상 자리를 차지하고, 말하는 쪽(왼쪽/오른쪽)으로 옮겨 간다 */
+.fx-talk { grid-column: 1 / -1; display: flex; gap: 8px; align-items: stretch; padding: 5px; background: #0b0d13; border: 1px solid #2c3450; border-radius: 8px; font-size: 13px; line-height: 1.35; }
+.fx-talk.R { flex-direction: row-reverse; }
+.fx-face { flex: 0 0 auto; width: 52px; aspect-ratio: 1; border: 1px solid #2c3450; border-radius: 6px; background: #141a28; overflow: hidden; }
+.fx-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fx-face img[hidden] { display: none; }
+.fx-line { flex: 1; min-width: 0; align-self: center; }
+.fx-talk.R .fx-line { text-align: right; }
+.fx-line b { display: block; font-size: 11px; }
+.fx-line b.L { color: #ff9d94; }
+.fx-line b.R { color: #7fe0ff; }
+.fx-line span { display: block; min-height: 1.35em; }
+.fx-skip { text-align: center; font-size: 10px; color: #8d97b3; padding: 0 0 6px; background: #141a28; }
