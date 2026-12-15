@@ -54,10 +54,12 @@ const NEGATE_FX: Partial<Record<AbilityId, AbilityFx>> = {
   },
   shootDown: async (s, def) => {
     // 날아온 탄을 쏴서 앞에서 터뜨린다
-    const mx = def.front + def.dir * 70;
-    void s.sprite('muzzle', def.front, def.cy, { flip: def.dir < 0 });
-    await s.effect(140, (g, k) => drawSprite(g, 'tracer', k * 140, def.front + (mx - def.front) * k, def.cy, { rot: def.dir < 0 ? Math.PI : 0 }));
-    void s.sprite('explosion_s', mx, def.cy, { w: 80 });
+    const fx = def.fireX;
+    const fy = def.fireY;
+    const mx = fx + def.dir * 70;
+    void s.sprite('muzzle', fx, fy, { flip: def.dir < 0 });
+    await s.effect(140, (g, k) => drawSprite(g, 'tracer', k * 140, fx + (mx - fx) * k, fy, { rot: def.dir < 0 ? Math.PI : 0 }));
+    void s.sprite('explosion_s', mx, fy, { w: 80 });
     await s.wait(380);
   },
   barrier: async (s, def) => {
@@ -77,8 +79,12 @@ const genericNegate: AbilityFx = async (s, def) => {
   await s.sprite('barrier', def.x, def.cy, { w: 120 });
 };
 
-/** hitFx: 명중했을 때 맞는 쪽에 터질 이펙트(공격 부품이 무기에 맞게 정한다) */
-export async function playReaction(s: Stage, atk: Actor, def: Actor, r: ReactionInfo, hitFx: SpriteId) {
+/**
+ * hitFx: 명중했을 때 맞는 쪽에 터질 이펙트(공격 부품이 무기에 맞게 정한다)
+shown: 연타의 타들이 이미 숫자로 보여 주고 체력바를 깎은 피해 합. 0 이면 한 번에 맞는 평범한 명중이다.
+ *        0 보다 크면 이미 깎인 만큼은 다시 깎지 않고(체력바는 남은 만큼만 움직인다), 합계를 띄운다
+ */
+export async function playReaction(s: Stage, atk: Actor, def: Actor, r: ReactionInfo, hitFx: SpriteId, shown = 0) {
   const name = (id: AbilityId) => ABILITIES[id].name;
   switch (r.result) {
     case 'miss':
@@ -105,7 +111,12 @@ export async function playReaction(s: Stage, atk: Actor, def: Actor, r: Reaction
       }
       s.shake(5, 260);
       void s.sprite(hitFx, def.x, def.cy);
-      void s.popText(def.x, def.cy - 54, String(r.dmg), '#ffd24a', 26, 900);
+      const rest = r.dmg - shown;
+      if (shown === 0) void s.popText(def.x, def.cy - 54, String(r.dmg), '#ffd24a', 26, 900);
+      else if (rest > 0) {
+        // 연타가 도중에 끝났다: 남은 몫과 합계를 둘 다 띄운다
+        void s.popText(def.x, def.cy - 54, String(rest), '#ffd24a', 26, 900);
+      }
       // 맞은 쪽: 하얗게 번쩍이며 뒤로 밀렸다가 돌아온다
       const x0 = def.x;
       const gauge = s.setGauge(def.side, 'hp', r.hpAfter, 500);

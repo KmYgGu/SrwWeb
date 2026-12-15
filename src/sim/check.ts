@@ -10,6 +10,14 @@ import { MORALE } from '../core/personalities';
 import { activeEffectLabels, lastingSpiritIds, SPIRITS, handlerOf } from '../core/spirits';
 import { aimTravel, moveDuration } from '../ui/session';
 import { SHEETS, SPRITE_IDS } from '../fx/sprites';
+import { FX_DATA } from '../fx/scripts';
+import { checkFxData } from '../fx/validate';
+import { rampSplit } from '../fx/ramp';
+import { flattenItems } from '../fx/tree';
+import { splitToSequence } from '../fx/split';
+import type { FxItem } from '../fx/types';
+import { strokeCount } from '../fx/parts';
+import { DEFAULT_MUZZLE } from '../fx/types';
 
 const blazer = ROSTER.find((r) => r.unit.id === 'blazer')!;
 const longbow = ROSTER.find((r) => r.unit.id === 'longbow')!;
@@ -377,6 +385,68 @@ for (let steps = 1; steps <= 300; steps++) {
     checkMap(walled, [walled]).errors.some((e) => e.includes('걸어갈 수 없습니다')),
     '가운데 줄이 전부 바다면 지상 유닛이 건널 수 없다',
   );
+}
+
+// 10. 저장된 연출(scripts.json, 연출 편집기가 씀)이 편집기 저장 검사(vite.config.ts 의 checkFx)를 통과하고, 검사는 틀린 데이터를 막는다.
+{
+  const errs = checkFxData(FX_DATA, ROSTER);
+  assert.deepEqual(errs, [], `연출 데이터: ${errs.join(' / ')}`);
+  const bad = (d: unknown) => checkFxData(d, ROSTER).length > 0;
+  assert.ok(bad({ nope: {} }), '없는 유닛');
+  assert.ok(bad({ blazer: { facing: 'up' } }), '틀린 그림 방향');
+  assert.ok(bad({ blazer: { weapons: { 없는무기: [] } } }), '없는 무기');
+  assert.ok(bad({ blazer: { weapons: { '버스트 발칸': [{ part: 'nonexistent' }] } } }), '모르는 부품');
+  assert.ok(bad({ blazer: { weapons: { '버스트 발칸': [{ part: 'wait', ms: 'abc' }] } } }), '숫자가 아닌 시간');
+  assert.ok(bad({ blazer: { weapons: { '버스트 발칸': [{ part: 'projectile', count: 99999 }] } } }), '범위 밖 숫자');
+  assert.ok(bad({ blazer: { weapons: { '버스트 발칸': [{ part: 'projectile', kind: 'laser' }] } } }), '없는 선택지');
+  assert.ok(!bad({}), '빈 데이터(모두 기본 연출)는 괜찮다');
+  // 발사 지점
+  assert.ok(!bad({ blazer: { muzzle: { x: 0.5, y: 0.9 } } }), '발사 지점은 숫자 둘이면 된다');
+  assert.ok(!bad({ blazer: { muzzle: { x: -0.2, y: 0.1 }, weaponMuzzle: { '버스트 발칸': { x: 0.4, y: 0.7 } } } }), '무기별 발사 지점');
+  assert.ok(bad({ blazer: { muzzle: { x: 'a', y: 0.5 } } }), '숫자가 아닌 발사 지점');
+  assert.ok(bad({ blazer: { muzzle: { x: 0.3 } } }), 'y 가 빠진 발사 지점');
+  assert.ok(bad({ blazer: { muzzle: { x: 0.3, y: 0.5, z: 1 } } }), '모르는 칸');
+  assert.ok(bad({ blazer: { muzzle: { x: 99, y: 0.5 } } }), '범위 밖 발사 지점');
+  assert.ok(bad({ blazer: { muzzle: { x: NaN, y: 0.5 } } }), '유한하지 않은 발사 지점');
+  assert.ok(bad({ blazer: { weaponMuzzle: { 없는무기: { x: 0.3, y: 0.5 } } } }), '없는 무기의 발사 지점');
+  assert.ok(bad({ blazer: { weaponMuzzle: [] } }), '무기별 발사 지점 모양');
+  // 기본 발사 지점은 예전 고정 위치(앞면 0.32, 몸 중심 높이 0.45)와 같다
+  assert.deepEqual(DEFAULT_MUZZLE, { x: 0.32, y: 0.45 });
+}
+
+// 11. 연타 체력바 배분: 합이 정확히 피해량이고, 뒤로 갈수록 커지며, 한 타면 그대로다.
+{
+  assert.deepEqual(rampSplit(5000, 3), [833, 1666, 2501]);
+  assert.deepEqual(rampSplit(1234, 1), [1234]);
+  assert.deepEqual(rampSplit(0, 3), [0, 0, 0]);
+  for (let total = 0; total <= 400; total += 7) {
+    for (let n = 1; n <= 8; n++) {
+      const p = rampSplit(total, n);
+      assert.equal(p.length, n);
+      assert.equal(p.reduce((a, b) => a + b, 0), total, `합 ${total}/${n}`);
+      for (let i = 1; i < n; i++) assert.ok(p[i] >= p[i - 1], `증가 ${total}/${n}: ${p}`);
+      assert.ok(p.every((x) => Number.isInteger(x) && x >= 0));
+    }
+  }
+  // 베기 타수 세기: 일섬은 한 번, 다른 부품은 세지 않는다
+  assert.equal(strokeCount([{ part: 'slash', count: 3 }, { part: 'slash', style: 'finish' }, { part: 'projectile', count: 9 }]), 4);
+  assert.equal(strokeCount([{ part: 'slash' }]), 1);
+}
+
+// 12. 시퀀스: 예전 데이터는 그대로 통과하고, 시퀀스는 검사·펼치기가 되며, 틀린 시퀀스는 막는다. 나누기는 연타 수를 그대로 센다.
+{
+  const ok = (d: unknown) => checkFxData(d, ROSTER).length === 0;
+  assert.ok(ok({ blazer: { weapons: { '하이퍼 소드': [{ seq: '베기', steps: [{ part: 'stroke' }, { part: 'wait', ms: 100 }, { seq: '안쪽', steps: [{ part: 'impact' }] }] }] } } }), '시퀀스와 중첩 시퀀스');
+  assert.ok(!ok({ blazer: { weapons: { '하이퍼 소드': [{ seq: 3, steps: [] }] } } }), '시퀀스 이름은 글자');
+  assert.ok(!ok({ blazer: { weapons: { '하이퍼 소드': [{ seq: 'a' }] } } }), '시퀀스 목록 없음');
+  assert.ok(!ok({ blazer: { weapons: { '하이퍼 소드': [{ seq: 'a', steps: [{ part: 'nope' }] }] } } }), '시퀀스 안 모르는 부품');
+  assert.ok(!ok({ blazer: { weapons: { '하이퍼 소드': [{ seq: 'a', steps: [], extra: 1 }] } } }), '시퀀스 모르는 칸');
+  const nested: FxItem = { seq: 's', steps: [{ part: 'slash', count: 2 }, { seq: 't', steps: [{ part: 'stroke' }, { part: 'slash', style: 'finish' }] }] };
+  assert.equal(strokeCount([nested]), 4, '시퀀스 안의 베기도 센다');
+  assert.deepEqual(flattenItems([nested]).map((s) => s.part), ['slash', 'stroke', 'slash']);
+  const sp = splitToSequence({ part: 'slash', count: 3 }, '베기')!;
+  assert.equal(strokeCount([sp]), 3, '나눈 베기도 3타');
+  assert.deepEqual(flattenItems([sp]).map((s) => s.part), ['stroke', 'wait', 'stroke', 'wait', 'stroke', 'wait', 'impact']);
 }
 
 console.log('check: 모두 통과');

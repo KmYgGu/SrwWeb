@@ -2,3 +2,5 @@ node_modules
 dist
 # After Effects 렌더 중간 결과(시트로 묶은 뒤 필요 없음)
 fx-src/*/frames/
+# 편집기 저장 직전 백업(vite.config.ts)
+.editor-backup/

@@ -9,8 +9,8 @@
  */
 import { TERRAINS } from '../core/data';
 import type { TerrainId } from '../core/types';
+import { DEFAULT_MUZZLE, type Muzzle } from './types';
 import { drawSprite, spriteMs, type SpriteDraw, type SpriteId } from './sprites';
-import './fx.css';
 
 export const W = 400;
 export const H = 300;
@@ -36,8 +36,12 @@ export interface ActorSetup {
   image: string | null;
   /** 대사창에 나오는 얼굴 그림. 없으면 빈 칸으로 자리만 지킨다 */
   portrait: string | null;
+  /** 유닛 id. 컷인 상반신 그림(cutins/<유닛 id>.png)을 찾는 데 쓴다 */
+  unitId?: string;
   facing: 'left' | 'right';
   air: boolean;
+  /** 발사 지점(이 유닛의 기본). 없으면 DEFAULT_MUZZLE */
+  muzzle?: Muzzle;
   hp: number;
   maxHp: number;
   en: number;
@@ -59,6 +63,8 @@ export class Actor {
   readonly homeY: number;
   /** 상대를 향하는 방향. 왼쪽 유닛은 오른쪽(+1)을 본다 */
   readonly dir: 1 | -1;
+  /** 지금 공격에 쓰는 발사 지점(무기마다 다를 수 있어 공격이 시작될 때 정해진다) */
+  muzzle: Muzzle;
   /** 하얗게 번쩍일 때 쓰는 실루엣. 그림이 없으면 null */
   readonly silhouette: HTMLCanvasElement | null;
 
@@ -73,6 +79,7 @@ export class Actor {
     this.y = this.homeY;
     this.dir = side === 'L' ? 1 : -1;
     this.silhouette = img ? whiteOf(img) : null;
+    this.muzzle = setup.muzzle ?? { ...DEFAULT_MUZZLE };
   }
 
   /** 몸 중심(이펙트가 맞는 자리) */
@@ -82,6 +89,14 @@ export class Actor {
   /** 상대 쪽 앞면 */
   get front() {
     return this.x + this.dir * FIG * 0.32 * this.scale;
+  }
+  /** 발사 지점의 월드 x. 상대 쪽이 +이고, 몸이 어느 쪽을 보든 상관없다 */
+  get fireX() {
+    return this.x + this.dir * FIG * this.muzzle.x * this.scale;
+  }
+  /** 발사 지점의 월드 y(발밑에서 muzzle.y 만큼 위) */
+  get fireY() {
+    return this.y - FIG * this.muzzle.y * this.scale;
   }
   get displaced() {
     return this.x !== this.homeX || this.y !== this.homeY || this.rot !== 0 || this.scale !== 1 || this.alpha !== 1;
@@ -372,11 +387,20 @@ export class Stage {
     const fill = bar.querySelector('i')!;
     const num = bar.querySelector('span')!;
     const from = Number(num.textContent);
+    // 같은 막대를 다시 움직이면 앞의 움직임은 멈춘다(연타로 여러 번 깎을 때 서로 덮어쓰지 않게)
+    const token = String((Number(bar.dataset.tok) || 0) + 1);
+    bar.dataset.tok = token;
     return this.tween(ms, (k) => {
+      if (bar.dataset.tok !== token) return;
       const v = Math.round(from + (to - from) * EASES.out(k));
       fill.style.width = `${(Math.max(0, v) / max) * 100}%`;
       num.textContent = String(Math.max(0, v));
     });
+  }
+
+  /** 막대에 지금 보이는 수치 */
+  gaugeNow(side: SideKey, kind: 'hp' | 'en'): number {
+    return Number(this.root.querySelector(`.fx-side.${side} .fx-bar.${kind} span`)!.textContent);
   }
 
   // ---- 자주 쓰는 이펙트 ----

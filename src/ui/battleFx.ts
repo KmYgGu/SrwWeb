@@ -6,7 +6,7 @@ import { ABILITIES } from '../core/abilities';
 import type { StrikeEvent } from '../core/exchange';
 import type { GameState, Side, Unit } from '../core/types';
 import { playBattle, type SceneStrike } from '../fx/scene';
-import { FX_DATA, facingOf, scriptFor } from '../fx/scripts';
+import { FX_DATA, facingOf, muzzleOf, scriptFor, weaponMuzzleOf } from '../fx/scripts';
 import type { ActorSetup, Place, SideKey } from '../fx/stage';
 import { ME } from './session';
 
@@ -20,7 +20,9 @@ const actorOf = (u: Unit, b: { hp: number; en: number }): ActorSetup => ({
   name: u.def.name,
   image: `${import.meta.env.BASE_URL}units/${u.def.id}.png`,
   portrait: `${import.meta.env.BASE_URL}portraits/${u.pilot.id}.png`,
+  unitId: u.def.id,
   facing: facingOf(FX_DATA, u.def.id),
+  muzzle: muzzleOf(FX_DATA, u.def.id),
   air: u.def.moveClass === 'air',
   hp: b.hp,
   maxHp: u.def.hp,
@@ -47,6 +49,7 @@ export async function playExchangeFx(game: GameState, attacker: Side, events: St
       from: keyOf(by),
       weapon: ev.weapon,
       steps: scriptFor(FX_DATA, u.def.id, w),
+      muzzle: weaponMuzzleOf(FX_DATA, u.def.id, ev.weapon),
       opener: ev.firstStrike ? ABILITIES[ev.firstStrike].name : undefined,
       reaction: { result: ev.result, dmg: ev.dmg, ability: ev.ability, reducedBy: ev.reducedBy, hpAfter: hp[target] },
     };

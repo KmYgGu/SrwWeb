@@ -19,8 +19,6 @@
           "part": "projectile",
           "count": 8,
           "gap": 55,
-          "size": 3,
-          "color": "#ffe27a",
           "ms": 650,
           "camera": "cut",
           "impact": true
@@ -60,7 +58,6 @@
         {
           "part": "slash",
           "count": 2,
-          "color": "#9fd8ff",
           "ms": 150,
           "impact": true
         },
@@ -128,7 +125,6 @@
         {
           "part": "slash",
           "count": 3,
-          "color": "#ff7a5c",
           "ms": 120,
           "impact": true
         },

@@ -5,7 +5,8 @@
 import type { WeaponDef } from '../core/types';
 import { newStep } from './parts';
 import raw from './scripts.json';
-import type { FxData, FxStep } from './types';
+import { DEFAULT_MUZZLE, type FxData, type FxItem, type FxStep, type Muzzle } from './types';
+import { flattenItems } from './tree';
 
 export const FX_DATA = raw as unknown as FxData;
 
@@ -34,8 +35,16 @@ export function defaultScript(w: WeaponDef): FxStep[] {
   return steps;
 }
 
+/** 재생용 단계 목록: 시퀀스는 풀어서 부품만 돌려준다 */
 export function scriptFor(data: FxData, unitId: string, w: WeaponDef): FxStep[] {
-  return data[unitId]?.weapons?.[w.name] ?? defaultScript(w);
+  const custom: FxItem[] | undefined = data[unitId]?.weapons?.[w.name];
+  return custom ? flattenItems(custom) : defaultScript(w);
 }
 
 export const facingOf = (data: FxData, unitId: string) => data[unitId]?.facing ?? 'right';
+
+/** 유닛의 발사 지점(없으면 기본값) */
+export const muzzleOf = (data: FxData, unitId: string): Muzzle => data[unitId]?.muzzle ?? { ...DEFAULT_MUZZLE };
+
+/** 이 무기만의 발사 지점. 따로 정하지 않았으면 undefined(유닛 것을 쓴다) */
+export const weaponMuzzleOf = (data: FxData, unitId: string, weapon: string): Muzzle | undefined => data[unitId]?.weaponMuzzle?.[weapon];
